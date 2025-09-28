@@ -31,7 +31,51 @@
       {{end}}
     </tbody>
   </table>
-  <a href="?show_all=1">show all networks (warning: large page)</a>
+
+  <!-- Pagination -->
+  <nav aria-label="Network pagination">
+    <ul class="pagination justify-content-center">
+      {{if .hasPrev}}
+        <li class="page-item">
+          {{if .run}}
+            <a class="page-link" href="/training_run/{{.run}}?page={{.prevPage}}" aria-label="Previous">
+          {{else}}
+            <a class="page-link" href="/training_run?page={{.prevPage}}" aria-label="Previous">
+          {{end}}
+            <span aria-hidden="true">&laquo;</span>
+          </a>
+        </li>
+      {{else}}
+        <li class="page-item disabled">
+          <span class="page-link" aria-hidden="true">&laquo;</span>
+        </li>
+      {{end}}
+
+      <li class="page-item active">
+        <span class="page-link">Page {{.page}} of {{.totalPages}}</span>
+      </li>
+
+      {{if .hasNext}}
+        <li class="page-item">
+          {{if .run}}
+            <a class="page-link" href="/training_run/{{.run}}?page={{.nextPage}}" aria-label="Next">
+          {{else}}
+            <a class="page-link" href="/training_run?page={{.nextPage}}" aria-label="Next">
+          {{end}}
+            <span aria-hidden="true">&raquo;</span>
+          </a>
+        </li>
+      {{else}}
+        <li class="page-item disabled">
+          <span class="page-link" aria-hidden="true">&raquo;</span>
+        </li>
+      {{end}}
+    </ul>
+  </nav>
+
+  <div class="text-center mt-2">
+    <small class="text-muted">Showing {{len .networks}} networks per page out of {{.total}} networks.</small>
+  </div>
 </div>
 {{end}}
 
